@@ -1,0 +1,44 @@
+---
+title: "Bienvenue sur mon site !"
+---
+
+```{=html}
+
+<style>
+
+.social-links img { height: 32px; width: 32px; vertical-align: middle; }
+.social-links .ai { font-size: 22px; vertical-align: middle; }
+.social-links a { margin-right: 14px; }
+
+.profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 20px; }
+.profile-text { flex: 1; }
+.profile-photo { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 5px solid var(--color_blue); flex-shrink: 0; }
+
+.intro-text { font-size: 0.85rem; }
+
+</style>
+```
+
+::::: profile-header
+![](img/photo_bb.png){.profile-photo}
+
+:::: profile-text
+Tout d'abord, enchanté ! Moi, c'est Benjamin BELLIER !
+
+::: social-links
+[![](https://cdn-icons-png.magnific.com/256/6323/6323406.png?semt=ais_white_label)](mailto:bbellier.perso@gmail.com) [![](https://cdn-icons-png.flaticon.com/256/4401/4401412.png)](https://www.linkedin.com/in/bellier-benjamin/) [![](https://cdn-icons-png.flaticon.com/512/25/25231.png)](https://github.com/bbellier) [![](https://cdn-icons-png.flaticon.com/512/21/21195.png)](https://scholar.google.com/citations?user=XSl5iikAAAAJ&hl=fr) [![](https://ggtl-lab.org/sites/default/files/inline-images/07a4b9_606b0c30d68440e89683d89fe89ecb79-mv2_0.png)](https://www.researchgate.net/profile/Benjamin-Bellier) [![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3JnP8z7_4GHDIrlbv2oKyFUfpHntfqQmrRptgRBJ3NQ&s)](https://orcid.org/0009-0006-6863-241X)
+:::
+::::
+:::::
+
+::: intro-text
+J'ai 25 ans et je suis scientifique et analyste de données de formation 🧪 nerd dans l'âme 💻 et passionné de sport 🏈 par… des choix de vie discutables.
+
+J'étudie comment les animaux aquatiques 🐙 gère le stress : pollutions, variations de température, énergies marines renouvelables, activités portuaires, etc. En gros, j'essaie de défendre les belles créatures qui ne peuvent pas porter plainte concernant leurs conditions de vie (mais qui devraient vraiment le faire). Actuellement, je suis à la recherche d'un contrat (ingénieur ou doctorat) pour approfondir ces sujets, idéalement dans le cadre d'un projet me permettant de construire et/ou de monitorer des packages R.
+
+Quand je ne suis pas plongé dans les données ou, plus rarement sur le terrain, vous me trouverez en train de me passionner pour les jeux vidéo, et oui, je compte sans hésitation RStudio 📈 comme l'un d'eux. Déboguer du code pendant des heures ? J'adore ça. Tracer 10 versions du même graphique ? Je suis partant.
+
+Côté sport, je faisais des compétitions cyclistes 🚲 à haut niveau — j'ai même remporté une coupe nationale 🏆 — et maintenant je fais partie d'un club, que j'ai en partie créé avec ma famille, convivial et diversifié, qui rassemble des cyclistes de tous âges (salut papa !). Je fais aussi des triathlons 🏊🚴🏃 et trails 🏃 longues distances, et oui, je remets régulièrement en question mes choix de vie aux alentours du kilomètre 37.
+
+Anecdote amusante : j’ai passé un an à voyager en sac à dos au Costa Rica 🌎 montagne de fruits 🥭 chasse à la faune sauvage 🐒 et se lier d'amitié avec absolument tous les chiens sauvages 🐕 que j'ai rencontrés. Je ne sais toujours pas si ce sont les mangues ou les chiens qui me manquent le plus.
+:::

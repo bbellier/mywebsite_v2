@@ -1,0 +1,73 @@
+
+/* === styles.css === */
+   
+/* === police d'écriture" === */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700');
+
+/* === couleurs === */
+
+:root {
+  --color_text_main: #121935; /* texte principal */
+  --color_bg_1: #FFFFFF; /* fond */
+  --color_blue: #15acfd; /* bleu */
+  --color_orange: #F5CB98; /* orange */ 
+  --color_purple: #a020f0; /* violet */
+  --color_red: #d9534f; /* rouge */
+  --color_gray: #CCCCCC; /* gris */
+  --color_white: #FFFFFF; /* blanc */
+  --color_none: #00000000; /* transparent */
+}
+
+/* === ne pas afficher le titre du sommaire === */ 
+#TOC > h2 { display: none; }
+
+/* === corps de texte === */
+
+body { background-color: var(--color_bg_1); color: var(--color_text_main); font-family: 'Quicksand', sans-serif; line-height: 1.6; }
+
+/* === titres === */
+
+h1, h2, h3, h4 { font-family: 'Quicksand', sans-serif; color: var(--color_blue); font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: 1.8rem; font-weight: 700; }
+h2 { font-size: 1.25rem; font-weight: 500; margin-top: 2.5rem; color: var(--color_blue); }
+
+/* === liens === */
+
+a { color: var(--color_red); text-decoration: none; border-bottom: 1px solid transparent; }
+a:hover { color: var(--color_blue); border-bottom-color: var(--color_none); }
+
+/* === barre de navigation === */
+
+.navbar { background-color: var(--color_text_main); border-bottom: 3px solid var(--color_white); }
+.navbar-title, .navbar-brand { font-family: 'Quicksand', sans-serif; font-weight: 700; }
+.navbar-nav .nav-link { font-family: 'Quicksand', monospace; letter-spacing: 0.02em; color: var(--color_bg_1); font-size: 1.05rem ; }
+.navbar-nav .nav-link:hover { color: var(--color_gray); font-size: 1.05rem ; }
+.navbar-nav .nav-link.active { color: var(--color_blue); }
+
+/* === bandeau de titre de page === */
+
+.quarto-title-banner {
+  background-color: var(--color_bg_1);
+  border-bottom: 1px solid var(--color_gray);
+}
+
+/* === code === */
+
+pre, code, .sourceCode { font-family: 'Quicksand', monospace; background-color: var(--color_bg_1); border: 1px solid var(--color_gray); border-left: 3px solid var(--color_blue); }
+code { color: var(--color_red); padding: 0.1em 0.35em; }
+pre code { color: var(--color_text_main); padding: 0; border: none; }
+
+/* === pied de page === */
+
+.nav-footer { border-top: 1px solid var(--color_gray); font-family: 'Quicksand', monospace; font-size: 0.8rem;  color: var(--color_text_main); opacity: 0.7; }
+
+/* === icone de navigation === */
+
+.navbar-toggler { border-color: var(--color_gray); }
+.navbar-toggler-icon { background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255,255,255,1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E"); }
+
+/* === icone de loupe === */
+
+.aa-SubmitIcon, .aa-ClearIcon { color: var(--color_bg_1); }
+.navbar #quarto-search .aa-SubmitIcon { fill: var(--color_bg_1); }

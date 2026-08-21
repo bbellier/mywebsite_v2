@@ -1,0 +1,155 @@
+---
+title: "Mon Curriculum Vitae"
+toc: true
+toc-location: left
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r packages, results='asis', echo=FALSE, message=FALSE, warning=FALSE}
+
+# Chargement des librairies utiles
+library(readxl)
+library(dplyr)
+library(purrr)
+
+```
+
+```{r fonction, results='asis', echo=FALSE}
+
+# Création de la fonction générique pour afficher les données de mon CV dans chaque partie dédiée
+afficher_section <- 
+  
+  function(nom_onglet) { # Nom de l'onglet
+    
+  read_xlsx("data/cv_data.xlsx", sheet = nom_onglet) %>% # Chemin du fichier de données
+      
+    pmap(function(...) {
+      
+      row <- list(...)
+      
+      # Onglet parcours académique
+      if (nom_onglet %in% c("parcours académique")) {
+        
+        source_label <- if (nom_onglet == "parcours académique") row$revue else row$evenement
+        cat("**", row$titre, " - ", row$etablissement, " - ", row$lieu, "** (", row$date_debut, "-", row$date_fin, ")",
+            "\n\n", 
+            row$description, 
+            "\n\n", 
+            sep = "")
+        
+      # Onglet parcours professionnel 
+      } else if (nom_onglet %in% c("parcours professionnel")) {
+        
+        source_label <- if (nom_onglet == "parcours professionnel") row$revue else row$evenement
+        cat("**", row$titre, " - ", row$employeur, "** (", row$date_debut, "-", row$date_fin, ")",
+            "\n\n", 
+            "<span style='font-size:0.85rem;'>", "Responsable(s) : ", row$responsable, "</span>", 
+            "\n\n", 
+            row$description, 
+            "\n\n", 
+            sep = "")
+        
+      # Onglet publications
+      } else if (nom_onglet %in% c("publications")) {
+        
+        source_label <- if (nom_onglet == "publications") row$revue else row$evenement
+        lien_cliquable <- if (!is.na(row$lien)) paste0("[", sub("^https?://(dx\\.)?doi\\.org/|^https?://hal\\.[a-z.]+/", "", row$lien), "](", row$lien, ")") else ""
+        cat("**", row$auteurs, "**", " (", row$annee, "). <u>", row$titre, "</u> *", row$reference, "* ", lien_cliquable, 
+            "\n\n", 
+            sep = "")
+        
+      # Onglet autres communications
+      } else if (nom_onglet %in% c("autres communications")) {
+        
+        source_label <- if (nom_onglet == "autres communications") row$revue else row$evenement
+        lien_cliquable <- if (!is.na(row$lien)) paste0("[", sub("^https?://(dx\\.)?doi\\.org/|^https?://hal\\.[a-z.]+/", "", row$lien), "](", row$lien, ")") else ""
+        cat("[", row$type, "] ", "**", row$auteurs, "**", " (", row$annee, "). <u>", row$titre, "</u> *", row$reference, "* ", lien_cliquable, 
+            "\n\n", 
+            sep = "")
+        
+      # Onglet missions transversales
+      } else if (nom_onglet == "missions transversales") {
+        
+        source_label <- if (nom_onglet == "missions transversales") row$revue else row$evenement
+        cat("**", row$titre, "** - ", row$etablissement, " (", row$date_debut, " - ", row$date_fin, ")",
+        "\n\n", 
+        row$description, 
+        "\n\n", 
+        sep = "")
+        
+      }
+      
+      # Onglet engagements associatifs
+      else if (nom_onglet == "engagements associatifs") {
+        
+        source_label <- if (nom_onglet == "engagements associatifs") row$revue else row$evenement
+        cat("**", row$titre, "** (", row$date_debut, " - ", row$date_fin, ")",
+        "\n\n", 
+        row$description, 
+        "\n\n", 
+        sep = "")
+        
+      }
+      
+    })
+    
+  invisible(NULL)
+  
+}
+
+```
+
+## ● Mon parcours académique
+
+```{r parcours académique, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (parcours académique)
+afficher_section(nom_onglet = "parcours académique")
+
+```
+
+## ● Mon parcours professionnel
+
+```{r parcours professionnel, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (parcours professionnel)
+afficher_section(nom_onglet = "parcours professionnel")
+
+```
+
+## ● Mes publications
+
+```{r publications, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (publications)
+afficher_section(nom_onglet = "publications")
+
+```
+
+## ● Mes autres communications
+
+```{r autres communications, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (autres communications)
+afficher_section(nom_onglet = "autres communications")
+
+```
+
+## ● Mes missions transversales
+
+```{r missions transversales, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (missions transversales)
+afficher_section(nom_onglet = "missions transversales")
+
+```
+
+## ● Mes engagements associatifs
+
+```{r engagements associatifs, results='asis', echo=FALSE}
+
+# Utilisation de la fonction pour afficher les données de mon CV (engagements associatifs)
+afficher_section(nom_onglet = "engagements associatifs")
+
+```
